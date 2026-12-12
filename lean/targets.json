@@ -9,5 +9,34 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-171412-2C12-ErdosGyarfasPowerOfTwoCycle",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does every finite simple undirected graph of minimum degree at least $3$ contain a simple cycle of length $2^k$ for some integer $k \\ge 2$?",
+          "title": "The Erdős–Gyárfás conjecture on power-of-two cycle lengths",
+          "value": "A single formal statement fixes the degree threshold and the meaning of a simple cycle. A proof would answer the original question affirmatively, and a finite counterexample would answer it negatively."
+        },
+        "zh": {
+          "statement": "每个最小度至少为 $3$ 的有限无向简单图，是否都含有一个长度为 $2^k$ 的简单圈，其中 $k$ 是满足 $k \\ge 2$ 的整数？",
+          "title": "关于二的幂次圈长的 Erdős–Gyárfás 猜想",
+          "value": "用同一个形式命题固定最小度门槛和简单圈的含义。证明该命题给出肯定答案，构造一个满足假设的有限反例给出否定答案。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "András Gyárfás"
+        ],
+        "locator": "Paul Erdős, Some of my Favourite Problems in Number Theory, Combinatorics, and Geometry, item 3, printed p. 174, paragraph beginning “All these problems were unattackable.” / 第 3 项，第 174 页，Erdős 回顾他与 Gyárfás 共同提问的一段。",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős and András Gyárfás posed the question. T. F. Bloom indexed it as Problem 64. The Formal Conjectures Authors supplied the upstream Lean statement Erdos64.erdos_64. Hong Liu and Richard Montgomery settled the large-average-degree case. Avery Carr proved the diameter-two case. Murat Can Temeller gave the minimum-degree-four, diameter-at-most-three argument, which David I. Goldstick formalized. Guillaume Ducoffe and Bogdan Dumitru established structural and bounded-order results. / Paul Erdős 与 András Gyárfás 共同提出此问。T. F. Bloom 将它编为第 64 题，Formal Conjectures 作者给出了上游 Lean 陈述 Erdos64.erdos_64。Hong Liu 与 Richard Montgomery 解决了平均度充分高的情形。Avery Carr 证明了直径为二的情形。Murat Can Temeller 给出最小度至少为四且直径至多为三的论证，David I. Goldstick 完成其形式化。Guillaume Ducoffe 与 Bogdan Dumitru 得到了反例结构与有限阶界的结果。",
+        "revision": "aa8e225c9774f1f06293f5096c172f280ba2bb14",
+        "sha256": "4c818e778c7aa3a695693f2068a607168c2651b114f797d51f2fc69a10ff6f21"
+      },
+      "state": "preparing",
+      "target_digest": "6b2559c26982434de7a402b3f596d3b51a87567b0e6949d6f7afe16f49a5e48d"
+    }
+  }
 }
