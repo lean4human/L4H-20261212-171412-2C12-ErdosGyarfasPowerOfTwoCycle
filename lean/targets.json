@@ -24,6 +24,30 @@
           "value": "用同一个形式命题固定最小度门槛和简单圈的含义。证明该命题给出肯定答案，构造一个满足假设的有限反例给出否定答案。"
         }
       },
+      "review": {
+        "boundary_cases": "空图在 Mathlib 中的最小度为零。可取最小度恰为三及指数恰为二，四圈是第一个容许的圈长。有限性排除度三无限树。",
+        "correspondence": {
+          "conclusion": "存在自然数 k、顶点 v 和从 v 回到 v 的简单圈，其长度等于二的 k 次幂且 k 至少为二。",
+          "correspondence": "冻结声明和固定上游 Erdos64.erdos_64 的变量、度数下界、存在见证与结论逐项相同。Fintype 假设移至图参数之前，两项不互相依赖。两个下界分别交换了符号书写方向。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/64.lean#L37-L46",
+          "definitions": "顶点由有限类型 V 表示。SimpleGraph 的邻接对称且无自环。闭合游走的 IsCycle 保证简单圈，length 计边数。",
+          "hypotheses": "G.minDegree 至少为三。没有连通性、直径、正则性或额外的度数条件。有限图的邻接可以经典地判定。",
+          "reviewer": "site-review-apTrinzF9PpFPxoeVeSvDT_Vl1gaYu-3ktGou_X2Ilg",
+          "scope": "覆盖索引第 64 题的完整真假命题。原文同段还记载任意最小度均存在反例的更强猜想，Liu 与 Montgomery 的大平均度定理已否证该猜想。",
+          "source_statement": "Paul Erdős 1995 年论文印刷页 174 第 3 项，在回顾与 Gyárfás 的共同提问时，先问最小度至少为三能否迫使出现二的幂次长度的圈。Erdős Problems 第 64 题将图明确限定为有限图。https://revistas.usp.br/resenhasimeusp/article/download/74798/78366#page=10 https://www.erdosproblems.com/64#content"
+        },
+        "dependencies": "冻结文件只导入 Mathlib。使用 Fintype、SimpleGraph、DecidableRel、minDegree、Walk、IsCycle、length 和自然数幂。上游声明及后续研究只提供对照与出处。",
+        "domains": "顶点集有限，图为无向简单图，邻接可判定，允许不连通。满足 k 至少为二的整数与 Lean 使用的自然数取值相同。",
+        "evidence": {
+          "audit_sha256": "78d342ef0328a71b688415dac91adc0d7e1169b91c1233372bd9ed43946c0ed0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f99bee6095455462ad3cd038182557638945fb9c8a81bf1c4476adc38beb2c37"
+        },
+        "nonvacuity": "完全图 K₄ 的最小度恰为三，且含长度为四的简单圈。两个 K₄ 的不交并检验允许不连通这一点。",
+        "preparer": "site-publication-2222676fd2b6e57c8f1c5291ff323f9b5c138dbe",
+        "reviewer": "site-review-apTrinzF9PpFPxoeVeSvDT_Vl1gaYu-3ktGou_X2Ilg",
+        "source_sha256": "f180c297c20e0716d68a01b8a8bb87a6af9e18568669a3f86de52b97f0bf3638",
+        "target_digest": "6b2559c26982434de7a402b3f596d3b51a87567b0e6949d6f7afe16f49a5e48d"
+      },
       "source": {
         "authors": [
           "Paul Erdős",
@@ -35,7 +59,7 @@
         "revision": "2222676fd2b6e57c8f1c5291ff323f9b5c138dbe",
         "sha256": "f180c297c20e0716d68a01b8a8bb87a6af9e18568669a3f86de52b97f0bf3638"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6b2559c26982434de7a402b3f596d3b51a87567b0e6949d6f7afe16f49a5e48d"
     }
   }
