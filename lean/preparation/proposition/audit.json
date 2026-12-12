@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "允许不连通。空顶点类型允许进入全称量化，其最小度为零。",
+      "clause": "graph-domain",
+      "conclusion": "同一圈长结论应用于所有满足最小度下界的图。",
+      "definitions": "Fintype 提供有限顶点，SimpleGraph 的邻接对称且反自反。",
+      "dependencies": "Mathlib 的 Fintype、SimpleGraph 以及邻接判定。",
+      "hypotheses": "DecidableRel G.Adj 提供定义度数所需的判定实例。对任意数学上的有限简单图可用经典判定。",
+      "nonvacuity": "K₄ 与两个 K₄ 的不交并均满足度数门槛。",
+      "quantifiers": "对任意有限顶点类型及其上的任意简单图全称量化。",
+      "scope_and_credit": "Bloom 第 64 题明确写有限图。Formal Conjectures 的一般声明覆盖同一图域。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "包含最小度恰为三的图。有限简单图满足门槛时至少有四个顶点。",
+      "clause": "minimum-degree",
+      "conclusion": "满足该前提的图必须含指定简单圈。",
+      "definitions": "minDegree 是各顶点度数的最小值，空图取零，顶点度数为邻点数。",
+      "dependencies": "Mathlib 的 SimpleGraph.minDegree 及其有限顶点和可判定邻接实例。",
+      "hypotheses": "以 3 ≤ G.minDegree 为蕴含式的唯一数学前提。",
+      "nonvacuity": "K₄ 的每个顶点恰有三个邻点。",
+      "quantifiers": "最小度门槛施加于每一个被全称量化的图。",
+      "scope_and_credit": "与 Erdős 第 3 项中 Erdős 和 Gyárfás 的首个提问一致。较大度数或直径受限的定理只覆盖特例。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零长闭合游走无法充当见证。四圈满足长度下界。",
+      "clause": "simple-cycle",
+      "conclusion": "见证为简单圈，并与指数及长度条件同时成立。",
+      "definitions": "IsCycle 表示非空闭合回路，起点只在首尾重复，其余顶点互异。length 计经过的边数。",
+      "dependencies": "Mathlib 的 SimpleGraph.Walk、Walk.IsCycle 和 Walk.length。",
+      "hypotheses": "圈在满足阈值的图 G 内取见证。",
+      "nonvacuity": "K₄ 的四个顶点可依次通过四条边返回第一个顶点。",
+      "quantifiers": "在同一个图内存在起点 v 及从 v 回到 v 的游走 c。",
+      "scope_and_credit": "原问要求图中的圈。固定上游使用同一个 IsCycle 谓词。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "排除指数零和一。指数二给出长度四，指数三给出长度八。",
+      "clause": "power-of-two",
+      "conclusion": "以 c.length = 2 ^ k 精确固定同一个简单圈的长度。",
+      "definitions": "自然数 k 的允许值为二及以上。整数原意在该下界下给出同一集合。",
+      "dependencies": "自然数的次序与幂以及 Mathlib 的 Walk.length。",
+      "hypotheses": "图的假设保持为最小度至少为三。",
+      "nonvacuity": "K₄ 的四圈可取 k 等于二。",
+      "quantifiers": "在给定图内存在一个指数 k 和一个简单圈，二者可随图变化。",
+      "scope_and_credit": "指数和长度条件同时复现 1995 年原问、Bloom 索引及固定上游声明。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f99bee6095455462ad3cd038182557638945fb9c8a81bf1c4476adc38beb2c37",
+  "repository": "lean4human/L4H-20261212-171412-2C12-ErdosGyarfasPowerOfTwoCycle",
+  "reviewer_operation": "site-review-apTrinzF9PpFPxoeVeSvDT_Vl1gaYu-3ktGou_X2Ilg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "1995 年原文第 3 项印刷页 174 的首个 Erdős–Gyárfás 提问包含度数阈值三、二的幂次圈长及指数下界二。Bloom 第 64 题明确有限图范围。冻结目标的证明给出肯定答案，其否定等价于存在一张满足度数下界且缺少所有这些圈长的有限图。原文同段的任意阈值反例猜想已被大平均度结果否证。已核对 revision 3 的管理引文。Ducoffe 与 Dumitru 于 2026 年 9 月 23 日仍记载一般情形开放。各部分结果和论坛全题声明均作背景，未给它们登记完整解答角色。https://revistas.usp.br/resenhasimeusp/article/download/74798/78366#page=10 https://www.erdosproblems.com/64#content https://arxiv.org/html/2010.15802v2#S1.Thmtheorem3 https://arxiv.org/html/2609.28594v1#S1.p1 https://www.erdosproblems.com/forum/thread/64/proof-claims#proof-claim-212 https://github.com/FragileTech/hypostructure/blob/ce38eab15f90798d11e2455d7df769571e77e5fe/README.md",
+  "source_digest": "f180c297c20e0716d68a01b8a8bb87a6af9e18568669a3f86de52b97f0bf3638",
+  "target_id": "proposition"
+}
